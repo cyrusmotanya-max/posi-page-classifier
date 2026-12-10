@@ -1,0 +1,530 @@
+{
+  "info": {
+    "pages": 16457,
+    "by_split": {
+      "train": 8341,
+      "benchmark": 2860,
+      "test": 2720,
+      "val": 2536
+    },
+    "by_source": {
+      "synthetic_ng": 5500,
+      "tobacco3482": 3473,
+      "rvl_cdip_invoice": 2998,
+      "medical_benchmark": 2860,
+      "cord": 1000,
+      "sroie": 626
+    },
+    "empty_text": 1129,
+    "labels": {
+      "none": 5754,
+      "itemized_bill": 3498,
+      "payment_receipt": 2126,
+      "lab_or_imaging_result": 1384,
+      "visit_note": 695,
+      "discharge_summary": 500,
+      "insurance_or_claim": 500,
+      "order_or_prescription": 500,
+      "pro_forma_estimate": 500,
+      "procedure_report": 500,
+      "referral_or_attendance_letter": 500
+    }
+  },
+  "chosen": "TF-IDF characters + logistic regression",
+  "selection": [
+    {
+      "model": "TF-IDF words + logistic regression",
+      "best_setting": 100,
+      "val_macro_f1": 0.9527569483881525,
+      "train_seconds": 20.870537996292114,
+      "chosen": false
+    },
+    {
+      "model": "TF-IDF characters + logistic regression",
+      "best_setting": 100,
+      "val_macro_f1": 0.9562918388945757,
+      "train_seconds": 38.94648766517639,
+      "chosen": true
+    },
+    {
+      "model": "TF-IDF words + linear SVM",
+      "best_setting": 10,
+      "val_macro_f1": 0.9545132040502419,
+      "train_seconds": 10.335945129394531,
+      "chosen": false
+    },
+    {
+      "model": "TF-IDF words + naive Bayes",
+      "best_setting": 0.1,
+      "val_macro_f1": 0.9102268244061608,
+      "train_seconds": 3.6882615089416504,
+      "chosen": false
+    }
+  ],
+  "headline": {
+    "Test (public)": {
+      "model": {
+        "n": 1620,
+        "accuracy": 0.9530864197530864,
+        "macro_precision": 0.9460074175735934,
+        "macro_recall": 0.9584649203713953,
+        "macro_f1": 0.9515552706347816,
+        "ci95": [
+          0.9388352636116287,
+          0.9619450799950102
+        ]
+      },
+      "keyword_rules": {
+        "n": 1620,
+        "accuracy": 0.39753086419753086,
+        "macro_precision": 0.548957876546797,
+        "macro_recall": 0.40089835823648773,
+        "macro_f1": 0.4553642276414161,
+        "ci95": [
+          0.4269490604447802,
+          0.4799089488331626
+        ]
+      },
+      "trust_uploader": {
+        "n": 1620,
+        "accuracy": 0.5709876543209876,
+        "macro_precision": 0.5788539606000659,
+        "macro_recall": 0.6666666666666666,
+        "macro_f1": 0.619566476910825,
+        "ci95": [
+          0.6110192330291204,
+          0.6272673991833695
+        ]
+      },
+      "model_minus_keyword_ci95": [
+        0.471325887064469,
+        0.525835702619081
+      ]
+    },
+    "Test (synthetic, unseen layouts)": {
+      "model": {
+        "n": 1100,
+        "accuracy": 0.91,
+        "macro_precision": 0.9266747616541746,
+        "macro_recall": 0.91,
+        "macro_f1": 0.9132871785206287,
+        "ci95": [
+          0.8967355687495981,
+          0.9270685659034379
+        ]
+      },
+      "keyword_rules": {
+        "n": 1100,
+        "accuracy": 0.6618181818181819,
+        "macro_precision": 0.7108402456360794,
+        "macro_recall": 0.6618181818181817,
+        "macro_f1": 0.6511775382504199,
+        "ci95": [
+          0.621749432525099,
+          0.6779301398508359
+        ]
+      },
+      "trust_uploader": {
+        "n": 1100,
+        "accuracy": 0.9090909090909091,
+        "macro_precision": 0.8272909515322578,
+        "macro_recall": 0.9090909090909091,
+        "macro_f1": 0.8660420026602903,
+        "ci95": [
+          0.8569496473957929,
+          0.8734813950407793
+        ]
+      },
+      "model_minus_keyword_ci95": [
+        0.23501667299624243,
+        0.29029227906724103
+      ]
+    },
+    "Outside benchmark": {
+      "model": {
+        "n": 2860,
+        "accuracy": 0.4304195804195804,
+        "macro_precision": 0.5477201106180462,
+        "macro_recall": 0.26856744943906813,
+        "macro_f1": 0.3360031510249753,
+        "ci95": [
+          0.3214677973057381,
+          0.3495781242579207
+        ]
+      },
+      "keyword_rules": {
+        "n": 2860,
+        "accuracy": 0.5748251748251748,
+        "macro_precision": 0.684144132571887,
+        "macro_recall": 0.3857789007424044,
+        "macro_f1": 0.44354753375356265,
+        "ci95": [
+          0.42114238341272076,
+          0.46798090794192554
+        ]
+      },
+      "trust_uploader": {
+        "n": 2860,
+        "accuracy": 0.37727272727272726,
+        "macro_precision": 0.45761183261183264,
+        "macro_recall": 0.6666666666666666,
+        "macro_f1": 0.5363382082634061,
+        "ci95": [
+          0.5208836425659333,
+          0.5508056367364723
+        ]
+      },
+      "model_minus_keyword_ci95": [
+        -0.13484459839995902,
+        -0.0855189659989637
+      ]
+    }
+  },
+  "per_class": {
+    "precision": {
+      "itemized_bill": 0.948,
+      "pro_forma_estimate": 0.989,
+      "payment_receipt": 0.832,
+      "visit_note": 0.928,
+      "discharge_summary": 1.0,
+      "procedure_report": 0.969,
+      "lab_or_imaging_result": 0.957,
+      "order_or_prescription": 1.0,
+      "insurance_or_claim": 0.99,
+      "referral_or_attendance_letter": 1.0,
+      "none": 0.951
+    },
+    "recall": {
+      "itemized_bill": 0.947,
+      "pro_forma_estimate": 0.86,
+      "payment_receipt": 0.988,
+      "visit_note": 0.9,
+      "discharge_summary": 0.95,
+      "procedure_report": 0.94,
+      "lab_or_imaging_result": 0.89,
+      "order_or_prescription": 0.94,
+      "insurance_or_claim": 0.95,
+      "referral_or_attendance_letter": 0.8,
+      "none": 0.93
+    },
+    "f1": {
+      "itemized_bill": 0.948,
+      "pro_forma_estimate": 0.92,
+      "payment_receipt": 0.903,
+      "visit_note": 0.914,
+      "discharge_summary": 0.974,
+      "procedure_report": 0.954,
+      "lab_or_imaging_result": 0.922,
+      "order_or_prescription": 0.969,
+      "insurance_or_claim": 0.969,
+      "referral_or_attendance_letter": 0.889,
+      "none": 0.94
+    },
+    "support": {
+      "itemized_bill": 700.0,
+      "pro_forma_estimate": 100.0,
+      "payment_receipt": 425.0,
+      "visit_note": 100.0,
+      "discharge_summary": 100.0,
+      "procedure_report": 100.0,
+      "lab_or_imaging_result": 100.0,
+      "order_or_prescription": 100.0,
+      "insurance_or_claim": 100.0,
+      "referral_or_attendance_letter": 100.0,
+      "none": 795.0
+    }
+  },
+  "f1_by_capture": {
+    "clean": 0.9889254223565075,
+    "photo": 0.8229654137058954,
+    "photocopy": 0.9820257467198362,
+    "scan": 0.9679174613819181
+  },
+  "n_by_capture": {
+    "photo": 446,
+    "scan": 291,
+    "photocopy": 199,
+    "clean": 164
+  },
+  "top_confusions": [
+    {
+      "label": "none",
+      "pred": "payment_receipt",
+      "n": 33
+    },
+    {
+      "label": "none",
+      "pred": "itemized_bill",
+      "n": 23
+    },
+    {
+      "label": "itemized_bill",
+      "pred": "payment_receipt",
+      "n": 23
+    },
+    {
+      "label": "itemized_bill",
+      "pred": "none",
+      "n": 13
+    },
+    {
+      "label": "pro_forma_estimate",
+      "pred": "itemized_bill",
+      "n": 8
+    },
+    {
+      "label": "referral_or_attendance_letter",
+      "pred": "none",
+      "n": 7
+    },
+    {
+      "label": "order_or_prescription",
+      "pred": "payment_receipt",
+      "n": 6
+    },
+    {
+      "label": "referral_or_attendance_letter",
+      "pred": "payment_receipt",
+      "n": 6
+    }
+  ],
+  "top_words": {},
+  "abstention": {
+    "threshold_chosen_on_validation": 0.6200000000000003,
+    "target_accuracy_on_answered": 0.98,
+    "test_coverage": 0.9165441176470588,
+    "test_accuracy_on_answered": 0.9799438427597272,
+    "test_accuracy_without_abstaining": 0.9356617647058824,
+    "curve": [
+      {
+        "threshold": 0.0,
+        "coverage": 1.0,
+        "accuracy_on_answered": 0.9356617647058824
+      },
+      {
+        "threshold": 0.05,
+        "coverage": 1.0,
+        "accuracy_on_answered": 0.9356617647058824
+      },
+      {
+        "threshold": 0.1,
+        "coverage": 1.0,
+        "accuracy_on_answered": 0.9356617647058824
+      },
+      {
+        "threshold": 0.15000000000000002,
+        "coverage": 1.0,
+        "accuracy_on_answered": 0.9356617647058824
+      },
+      {
+        "threshold": 0.2,
+        "coverage": 0.9996323529411765,
+        "accuracy_on_answered": 0.9356381022434719
+      },
+      {
+        "threshold": 0.25,
+        "coverage": 0.9988970588235294,
+        "accuracy_on_answered": 0.9363268310636732
+      },
+      {
+        "threshold": 0.30000000000000004,
+        "coverage": 0.9702205882352941,
+        "accuracy_on_answered": 0.9560439560439561
+      },
+      {
+        "threshold": 0.35000000000000003,
+        "coverage": 0.9621323529411765,
+        "accuracy_on_answered": 0.9610240733664501
+      },
+      {
+        "threshold": 0.4,
+        "coverage": 0.9566176470588236,
+        "accuracy_on_answered": 0.9642582628747117
+      },
+      {
+        "threshold": 0.45,
+        "coverage": 0.950735294117647,
+        "accuracy_on_answered": 0.9659706109822119
+      },
+      {
+        "threshold": 0.5,
+        "coverage": 0.9433823529411764,
+        "accuracy_on_answered": 0.9692127825409197
+      },
+      {
+        "threshold": 0.55,
+        "coverage": 0.9341911764705882,
+        "accuracy_on_answered": 0.9732388823297914
+      },
+      {
+        "threshold": 0.6000000000000001,
+        "coverage": 0.9213235294117647,
+        "accuracy_on_answered": 0.9780526735833999
+      },
+      {
+        "threshold": 0.65,
+        "coverage": 0.9095588235294118,
+        "accuracy_on_answered": 0.9822150363783346
+      },
+      {
+        "threshold": 0.7000000000000001,
+        "coverage": 0.9029411764705882,
+        "accuracy_on_answered": 0.9845276872964169
+      },
+      {
+        "threshold": 0.75,
+        "coverage": 0.8944852941176471,
+        "accuracy_on_answered": 0.9893136046033704
+      },
+      {
+        "threshold": 0.8,
+        "coverage": 0.8772058823529412,
+        "accuracy_on_answered": 0.9920368818105616
+      },
+      {
+        "threshold": 0.8500000000000001,
+        "coverage": 0.8566176470588235,
+        "accuracy_on_answered": 0.9944206008583691
+      },
+      {
+        "threshold": 0.9,
+        "coverage": 0.8268382352941176,
+        "accuracy_on_answered": 0.9964428634948866
+      },
+      {
+        "threshold": 0.9500000000000001,
+        "coverage": 0.7779411764705882,
+        "accuracy_on_answered": 0.9976370510396976
+      }
+    ],
+    "unreadable_test_pages": 81,
+    "unreadable_share_of_errors": 0.3142857142857143
+  },
+  "awkward_inputs_results": [
+    "unreadable",
+    "unreadable",
+    "unreadable",
+    "unreadable",
+    "unreadable",
+    "unreadable",
+    "itemized_bill",
+    "needs_review",
+    "unreadable",
+    "unreadable"
+  ],
+  "keywords": {
+    "pro_forma_estimate": [
+      "pro forma",
+      "proforma",
+      "pro-forma",
+      "estimate",
+      "estimated",
+      "quotation",
+      "quote",
+      "provisional"
+    ],
+    "itemized_bill": [
+      "invoice",
+      "itemized",
+      "itemised",
+      "bill",
+      "qty",
+      "quantity",
+      "unit price",
+      "amount due",
+      "subtotal",
+      "sub total",
+      "balance due",
+      "charges"
+    ],
+    "payment_receipt": [
+      "receipt",
+      "payment received",
+      "paid",
+      "change",
+      "cash",
+      "thank you",
+      "received from",
+      "pos"
+    ],
+    "discharge_summary": [
+      "discharge",
+      "discharged",
+      "admission",
+      "admitted",
+      "length of stay"
+    ],
+    "procedure_report": [
+      "procedure",
+      "operative",
+      "operation",
+      "surgeon",
+      "anaesthesia",
+      "anesthesia",
+      "findings",
+      "incision"
+    ],
+    "lab_or_imaging_result": [
+      "laboratory",
+      "specimen",
+      "reference range",
+      "result",
+      "x-ray",
+      "xray",
+      "ultrasound",
+      "radiology",
+      "haemoglobin",
+      "hemoglobin",
+      "wbc",
+      "mri",
+      "ct scan",
+      "imaging"
+    ],
+    "order_or_prescription": [
+      "prescription",
+      "rx",
+      "dispense",
+      "tablet",
+      "tablets",
+      "capsule",
+      "sig",
+      "request form",
+      "order"
+    ],
+    "insurance_or_claim": [
+      "claim",
+      "insurer",
+      "insurance",
+      "policy",
+      "hmo",
+      "nhis",
+      "member id",
+      "beneficiary",
+      "authorisation",
+      "authorization"
+    ],
+    "referral_or_attendance_letter": [
+      "referral",
+      "referred",
+      "refer",
+      "attendance",
+      "to whom it may concern",
+      "attended",
+      "excuse",
+      "letter"
+    ],
+    "visit_note": [
+      "chief complaint",
+      "history of present illness",
+      "assessment",
+      "plan",
+      "consultation",
+      "vitals",
+      "soap",
+      "complaint",
+      "examination",
+      "diagnosis"
+    ]
+  },
+  "seconds": 270.2
+}

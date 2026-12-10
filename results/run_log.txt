@@ -1,0 +1,127 @@
+{'pages': 16457, 'by_split': {'train': 8341, 'benchmark': 2860, 'test': 2720, 'val': 2536}, 'by_source': {'synthetic_ng': 5500, 'tobacco3482': 3473, 'rvl_cdip_invoice': 2998, 'medical_benchmark': 2860, 'cord': 1000, 'sroie': 626}, 'empty_text': 1129, 'labels': {'none': 5754, 'itemized_bill': 3498, 'payment_receipt': 2126, 'lab_or_imaging_result': 1384, 'visit_note': 695, 'discharge_summary': 500, 'insurance_or_claim': 500, 'order_or_prescription': 500, 'pro_forma_estimate': 500, 'procedure_report': 500, 'referral_or_attendance_letter': 500}}
+  TF-IDF words + logistic regression  C=1: val macro-F1 0.937  (15s)
+  TF-IDF words + logistic regression  C=10: val macro-F1 0.948  (18s)
+  TF-IDF words + logistic regression  C=100: val macro-F1 0.953  (21s)
+  TF-IDF characters + logistic regression  C=1: val macro-F1 0.936  (40s)
+  TF-IDF characters + logistic regression  C=10: val macro-F1 0.953  (52s)
+  TF-IDF characters + logistic regression  C=100: val macro-F1 0.956  (39s)
+  TF-IDF words + linear SVM  C=0.1: val macro-F1 0.944  (4s)
+  TF-IDF words + linear SVM  C=1: val macro-F1 0.952  (5s)
+  TF-IDF words + linear SVM  C=10: val macro-F1 0.955  (10s)
+  TF-IDF words + naive Bayes  C=0.1: val macro-F1 0.910  (4s)
+  TF-IDF words + naive Bayes  C=0.3: val macro-F1 0.908  (4s)
+  TF-IDF words + naive Bayes  C=1.0: val macro-F1 0.903  (4s)
+chosen on validation: TF-IDF characters + logistic regression
+{
+ "Test (public)": {
+  "model": {
+   "n": 1620,
+   "accuracy": 0.9530864197530864,
+   "macro_precision": 0.9460074175735934,
+   "macro_recall": 0.9584649203713953,
+   "macro_f1": 0.9515552706347816,
+   "ci95": [
+    0.9388352636116287,
+    0.9619450799950102
+   ]
+  },
+  "keyword_rules": {
+   "n": 1620,
+   "accuracy": 0.39753086419753086,
+   "macro_precision": 0.548957876546797,
+   "macro_recall": 0.40089835823648773,
+   "macro_f1": 0.4553642276414161,
+   "ci95": [
+    0.4269490604447802,
+    0.4799089488331626
+   ]
+  },
+  "trust_uploader": {
+   "n": 1620,
+   "accuracy": 0.5709876543209876,
+   "macro_precision": 0.5788539606000659,
+   "macro_recall": 0.6666666666666666,
+   "macro_f1": 0.619566476910825,
+   "ci95": [
+    0.6110192330291204,
+    0.6272673991833695
+   ]
+  },
+  "model_minus_keyword_ci95": [
+   0.471325887064469,
+   0.525835702619081
+  ]
+ },
+ "Test (synthetic, unseen layouts)": {
+  "model": {
+   "n": 1100,
+   "accuracy": 0.91,
+   "macro_precision": 0.9266747616541746,
+   "macro_recall": 0.91,
+   "macro_f1": 0.9132871785206287,
+   "ci95": [
+    0.8967355687495981,
+    0.9270685659034379
+   ]
+  },
+  "keyword_rules": {
+   "n": 1100,
+   "accuracy": 0.6618181818181819,
+   "macro_precision": 0.7108402456360794,
+   "macro_recall": 0.6618181818181817,
+   "macro_f1": 0.6511775382504199,
+   "ci95": [
+    0.621749432525099,
+    0.6779301398508359
+   ]
+  },
+  "trust_uploader": {
+   "n": 1100,
+   "accuracy": 0.9090909090909091,
+   "macro_precision": 0.8272909515322578,
+   "macro_recall": 0.9090909090909091,
+   "macro_f1": 0.8660420026602903,
+   "ci95": [
+    0.8569496473957929,
+    0.8734813950407793
+   ]
+  },
+  "model_minus_keyword_ci95": [
+   0.23501667299624243,
+   0.29029227906724103
+  ]
+ },
+ "Outside benchmark": {
+  "model": {
+   "n": 2860,
+   "accuracy": 0.4304195804195804,
+   "macro_precision": 0.5477201106180462,
+   "macro_recall": 0.26856744943906813,
+   "macro_f1": 0.3360031510249753,
+   "ci95": [
+    0.3214677973057381,
+    0.3495781242579207
+   ]
+  },
+  "keyword_rules": {
+   "n": 2860,
+   "accuracy": 0.5748251748251748,
+   "macro_precision": 0.684144132571887,
+   "macro_recall": 0.3857789007424044,
+   "macro_f1": 0.44354753375356265,
+   "ci95": [
+    0.42114238341272076,
+    0.46798090794192554
+   ]
+  },
+  "trust_uploader": {
+   "n": 2860,
+   "accuracy": 0.37727272727272726,
+   "macro_precision": 0.45761183261183264,
+   "macro_recall": 0.6666666666666666,
+   "macro_f1": 0.5363382082634061,
+   "ci95": [
+    0.5208836425659333,
+    0.5508056367364
+seconds 270.2
+figures written

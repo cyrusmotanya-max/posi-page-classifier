@@ -1,0 +1,5 @@
+model,best_setting,val_macro_f1,train_seconds,chosen
+TF-IDF words + logistic regression,100.0,0.9527569483881525,20.870537996292114,False
+TF-IDF characters + logistic regression,100.0,0.9562918388945757,38.94648766517639,True
+TF-IDF words + linear SVM,10.0,0.9545132040502419,10.335945129394531,False
+TF-IDF words + naive Bayes,0.1,0.9102268244061608,3.6882615089416504,False

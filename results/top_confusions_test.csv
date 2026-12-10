@@ -1,0 +1,9 @@
+label,pred,n
+none,payment_receipt,33
+none,itemized_bill,23
+itemized_bill,payment_receipt,23
+itemized_bill,none,13
+pro_forma_estimate,itemized_bill,8
+referral_or_attendance_letter,none,7
+order_or_prescription,payment_receipt,6
+referral_or_attendance_letter,payment_receipt,6
